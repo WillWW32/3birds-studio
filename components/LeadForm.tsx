@@ -234,7 +234,7 @@ export default function LeadForm({
       {certificate && (
         <>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1.5">
+            <label className="block text-base md:text-sm font-medium text-gray-700 mb-1.5">
               How Many in Your Portrait Session?
             </label>
             <select name="people_count" defaultValue="2" className={inputClass}>
@@ -262,7 +262,7 @@ export default function LeadForm({
             </div>
           ) : (
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1.5">
+              <label className="block text-base md:text-sm font-medium text-gray-700 mb-1.5">
                 Gift Certificate Code <span className="text-red-400">*</span>
               </label>
               <input
@@ -285,7 +285,7 @@ export default function LeadForm({
       )}
 
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-1.5">
+        <label className="block text-base md:text-sm font-medium text-gray-700 mb-1.5">
           Full Name <span className="text-red-400">*</span>
         </label>
         <input
@@ -300,7 +300,7 @@ export default function LeadForm({
       {certificate ? (
         <>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1.5">
+            <label className="block text-base md:text-sm font-medium text-gray-700 mb-1.5">
               Email <span className="text-red-400">*</span>
             </label>
             <input
@@ -313,7 +313,7 @@ export default function LeadForm({
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1.5">
+            <label className="block text-base md:text-sm font-medium text-gray-700 mb-1.5">
               Phone Number <span className="text-red-400">*</span>
             </label>
             <input
@@ -328,7 +328,7 @@ export default function LeadForm({
       ) : (
         <>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1.5">
+            <label className="block text-base md:text-sm font-medium text-gray-700 mb-1.5">
               Phone Number <span className="text-red-400">*</span>
             </label>
             <input
@@ -341,7 +341,7 @@ export default function LeadForm({
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1.5">
+            <label className="block text-base md:text-sm font-medium text-gray-700 mb-1.5">
               Email <span className="text-red-400">*</span>
             </label>
             <input
@@ -358,7 +358,7 @@ export default function LeadForm({
       {!certificate && !compact && !includeAddress && (
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1.5">
+            <label className="block text-base md:text-sm font-medium text-gray-700 mb-1.5">
               People in Portrait
             </label>
             <select
@@ -375,7 +375,7 @@ export default function LeadForm({
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1.5">
+            <label className="block text-base md:text-sm font-medium text-gray-700 mb-1.5">
               Preference
             </label>
             <select
@@ -394,7 +394,7 @@ export default function LeadForm({
       {includeAddress && (
         <>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1.5">
+            <label className="block text-base md:text-sm font-medium text-gray-700 mb-1.5">
               Mailing Address <span className="text-red-400">*</span>
             </label>
             <input
@@ -407,7 +407,7 @@ export default function LeadForm({
           </div>
           <div className="grid grid-cols-[1fr_auto_auto] gap-3">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1.5">
+              <label className="block text-base md:text-sm font-medium text-gray-700 mb-1.5">
                 City <span className="text-red-400">*</span>
               </label>
               <input
@@ -419,7 +419,7 @@ export default function LeadForm({
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1.5">
+              <label className="block text-base md:text-sm font-medium text-gray-700 mb-1.5">
                 State <span className="text-red-400">*</span>
               </label>
               <input
@@ -432,7 +432,7 @@ export default function LeadForm({
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1.5">
+              <label className="block text-base md:text-sm font-medium text-gray-700 mb-1.5">
                 ZIP <span className="text-red-400">*</span>
               </label>
               <input
