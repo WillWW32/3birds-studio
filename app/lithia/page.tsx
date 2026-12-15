@@ -83,7 +83,7 @@ export default async function LithiaPage() {
 
           {/* Urgency copy */}
           <div className="text-center mb-6 md:mb-0">
-            <p className="text-lg md:text-xl text-gray-800 italic font-semibold leading-snug mb-1 md:mb-2">
+            <p className="text-[1.375rem] md:text-xl text-gray-800 italic font-semibold leading-snug mb-1 md:mb-2">
               Your $1,500 gift certificate must be validated within 7 days of
               receipt.
             </p>
