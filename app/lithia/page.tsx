@@ -15,8 +15,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: "/images/voucher-lithia.jpg",
-        width: 1200,
-        height: 900,
+        width: 1050,
+        height: 758,
         alt: "Lithia Toyota gift certificate portrait session - 3 Birds Studio",
       },
     ],
@@ -37,76 +37,82 @@ export default async function LithiaPage() {
 
   return (
     <div className="min-h-screen bg-white serif-page">
-      {/* Logo */}
-      <div className="pt-8 pb-4 flex justify-center">
-        <Image
-          src="/images/logo-black.png"
-          alt="3 Birds Studio"
-          width={80}
-          height={94}
-          className="h-20 w-auto"
-          priority
-        />
-      </div>
+      {/* One column on phones; two side by side from md up, so the
+          registration form sits above the fold beside the certificate. */}
+      <div className="max-w-5xl mx-auto px-5 md:px-8 pt-5 md:pt-6 md:grid md:grid-cols-2 md:gap-10 md:items-start">
+        <div>
+          {/* Logo */}
+          <div className="pb-2 md:pb-4 flex justify-center">
+            <Image
+              src="/images/logo-black.png"
+              alt="3 Birds Studio"
+              width={80}
+              height={94}
+              className="h-12 md:h-16 w-auto"
+              priority
+            />
+          </div>
 
-      <div className="max-w-md mx-auto px-6">
-        {/* Headline */}
-        <div className="text-center mb-8">
-          <p className="text-sm uppercase tracking-[0.2em] text-gray-400 mb-3">
-            {dealer.name}
-          </p>
-          <h1 className="font-display text-3xl md:text-4xl font-bold text-black mb-3 leading-tight">
-            Congrats on Your New Vehicle!
-          </h1>
-          <p className="text-lg text-gray-600 leading-relaxed">
-            {dealer.name} has gifted their best clients a beautiful thank you
-            gift.
-          </p>
+          {/* Headline */}
+          <div className="text-center mb-4 md:mb-6">
+            <p className="text-xs md:text-sm uppercase tracking-[0.2em] text-gray-400 mb-2">
+              {dealer.name}
+            </p>
+            <h1 className="font-display text-[1.75rem] md:text-4xl font-bold text-black mb-2 leading-tight">
+              Congrats on Your New Vehicle!
+            </h1>
+            <p className="text-base md:text-lg text-gray-600 leading-relaxed">
+              {dealer.name} has gifted their best clients a beautiful thank you
+              gift.
+            </p>
+          </div>
+
+          {/* Gift Certificate hero (swappable via /admin/images) */}
+          <div className="mb-4 md:mb-6 rounded-2xl overflow-hidden shadow-xl">
+            <Image
+              src={voucher.src}
+              alt="$1,500 gift certificate for a portrait session at 3 Birds Studio"
+              width={1050}
+              height={758}
+              className="w-full h-auto"
+              sizes="(max-width: 767px) 100vw, 480px"
+              priority
+              unoptimized={voucher.fromBlob}
+            />
+          </div>
+
+          {/* Urgency copy */}
+          <div className="text-center mb-6 md:mb-0">
+            <p className="text-lg md:text-xl text-gray-800 italic font-semibold leading-snug mb-1 md:mb-2">
+              Your $1,500 gift certificate must be validated within 7 days of
+              receipt.
+            </p>
+            <p className="text-base md:text-lg text-gray-600 leading-relaxed">
+              Once registered, you can then schedule the session within 6 months.
+            </p>
+          </div>
         </div>
 
-        {/* Gift Certificate hero (from ClickFunnels, swappable via /admin/images) */}
-        <div className="mb-8 rounded-2xl overflow-hidden shadow-xl">
-          <Image
-            src={voucher.src}
-            alt="$1,500 gift certificate for a portrait session at 3 Birds Studio"
-            width={1200}
-            height={900}
-            className="w-full h-auto"
-            sizes="(max-width: 448px) 100vw, 400px"
-            priority
-            unoptimized={voucher.fromBlob}
+        {/* Registration */}
+        <div className="md:rounded-2xl md:border md:border-gray-100 md:shadow-lg md:p-5 md:bg-white">
+          <div className="text-center mb-4">
+            <h2 className="font-display text-2xl font-bold text-black italic">
+              Register Your Gift Certificate Below
+            </h2>
+          </div>
+
+          <LeadForm
+            campaign={dealer.campaign}
+            source={dealer.source}
+            buttonText="Register Certificate"
+            certificate
           />
-        </div>
 
-        {/* Urgency copy */}
-        <div className="text-center mb-8">
-          <p className="text-xl text-gray-800 italic font-semibold leading-snug mb-2">
-            Your $1,500 gift certificate must be validated within 7 days of
-            receipt.
-          </p>
-          <p className="text-lg text-gray-600 leading-relaxed">
-            Once registered, you can then schedule the session within 6 months.
+          {/* Trust line */}
+          <p className="text-center text-xs text-gray-400 mt-5">
+            We will not spam you or share your info.
           </p>
         </div>
-
-        {/* Form header */}
-        <div className="text-center mb-6">
-          <h2 className="font-display text-2xl font-bold text-black italic">
-            Register Your Gift Certificate Below
-          </h2>
-        </div>
-
-        <LeadForm
-          campaign={dealer.campaign}
-          source={dealer.source}
-          buttonText="Register Certificate"
-          certificate
-        />
-
-        {/* Trust line */}
-        <p className="text-center text-xs text-gray-400 mt-6">
-          We will not spam you or share your info.
-        </p>
       </div>
 
       <div className="pb-20" />
